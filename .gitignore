@@ -1,0 +1,36 @@
+# secrets & data — never commit
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+data/
+backups/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# generated at build time from themes/*.json
+web/app/assets/css/themes.css
+web/app/lib/themes.generated.ts
+web/app/lib/theme-swatches.generated.ts
+web/theme-boot.generated.js
+
+# node / nuxt
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/

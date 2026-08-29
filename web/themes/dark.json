@@ -1,0 +1,22 @@
+{
+  "id": "dark",
+  "name": { "en": "Dark", "fa": "تیره" },
+  "base": "dark",
+  "tokens": {
+    "bg-app": "#161618",
+    "bg-sidebar": "#1f1f22cc",
+    "bg-surface": "#1f1f22",
+    "bg-elevated": "#2a2a2e",
+    "bg-hover": "#303035",
+    "border-subtle": "#3a3a40",
+    "text-primary": "#f2f2f5",
+    "text-secondary": "#c2c2c9",
+    "text-tertiary": "#9a9aa3",
+    "accent": "#4d9dff",
+    "accent-contrast": "#0a1626",
+    "success": "#52c07a",
+    "warning": "#e0a63a",
+    "danger": "#ff6f66",
+    "shadow-color": "0 0 0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sepia",
+  "name": { "en": "Sepia", "fa": "سپیا" },
+  "base": "light",
+  "tokens": {
+    "bg-app": "#f0e6d2",
+    "bg-sidebar": "#e8dcc4cc",
+    "bg-surface": "#faf3e3",
+    "bg-elevated": "#fffaf0",
+    "bg-hover": "#e6dac2",
+    "border-subtle": "#d8c9a8",
+    "text-primary": "#3b2f2a",
+    "text-secondary": "#5a4739",
+    "text-tertiary": "#71594a",
+    "accent": "#8a4b1f",
+    "accent-contrast": "#fffaf0",
+    "success": "#3f6b1f",
+    "warning": "#8a5f00",
+    "danger": "#a12a20",
+    "shadow-color": "60 45 30"
+  }
+}

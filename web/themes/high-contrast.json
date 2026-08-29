@@ -1,0 +1,22 @@
+{
+  "id": "high-contrast",
+  "name": { "en": "High Contrast", "fa": "کنتراست بالا" },
+  "base": "dark",
+  "tokens": {
+    "bg-app": "#000000",
+    "bg-sidebar": "#000000ee",
+    "bg-surface": "#000000",
+    "bg-elevated": "#0b0b0b",
+    "bg-hover": "#1a1a1a",
+    "border-subtle": "#ffffff",
+    "text-primary": "#ffffff",
+    "text-secondary": "#f2f2f2",
+    "text-tertiary": "#dcdcdc",
+    "accent": "#ffe600",
+    "accent-contrast": "#000000",
+    "success": "#4dff9d",
+    "warning": "#ffd400",
+    "danger": "#ff8f85",
+    "shadow-color": "0 0 0"
+  }
+}

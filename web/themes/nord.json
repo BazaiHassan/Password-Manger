@@ -1,0 +1,25 @@
+{
+  "id": "nord",
+  "name": {
+    "en": "Nord",
+    "fa": "نورد"
+  },
+  "base": "dark",
+  "tokens": {
+    "bg-app": "#2e3440",
+    "bg-sidebar": "#2e3440cc",
+    "bg-surface": "#3b4252",
+    "bg-elevated": "#434c5e",
+    "bg-hover": "#4c566a",
+    "border-subtle": "#4c566a",
+    "text-primary": "#eceff4",
+    "text-secondary": "#d8dee9",
+    "text-tertiary": "#b4c0d3",
+    "accent": "#88c0d0",
+    "accent-contrast": "#2e3440",
+    "success": "#a3be8c",
+    "warning": "#ebcb8b",
+    "danger": "#efa3aa",
+    "shadow-color": "0 0 0"
+  }
+}

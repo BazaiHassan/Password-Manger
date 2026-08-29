@@ -1,0 +1,22 @@
+{
+  "id": "midnight",
+  "name": { "en": "Midnight", "fa": "نیمه‌شب" },
+  "base": "dark",
+  "tokens": {
+    "bg-app": "#000000",
+    "bg-sidebar": "#0a0a0ccc",
+    "bg-surface": "#0d0d0f",
+    "bg-elevated": "#17171a",
+    "bg-hover": "#1f1f23",
+    "border-subtle": "#2c2c31",
+    "text-primary": "#ffffff",
+    "text-secondary": "#cfcfd6",
+    "text-tertiary": "#94949d",
+    "accent": "#5aa9ff",
+    "accent-contrast": "#000814",
+    "success": "#4ecb71",
+    "warning": "#e8b04b",
+    "danger": "#ff6b60",
+    "shadow-color": "0 0 0"
+  }
+}

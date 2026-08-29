@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+/*
+ * Colour is never written literally in a component. Every utility below
+ * resolves to a design token, so a theme swap reaches the whole app.
+ */
+@theme inline {
+  --color-app: var(--color-bg-app);
+  --color-sidebar: var(--color-bg-sidebar);
+  --color-surface: var(--color-bg-surface);
+  --color-elevated: var(--color-bg-elevated);
+  --color-hover: var(--color-bg-hover);
+  --color-subtle: var(--color-border-subtle);
+  --color-primary: var(--color-text-primary);
+  --color-secondary: var(--color-text-secondary);
+  --color-tertiary: var(--color-text-tertiary);
+  --color-brand: var(--color-accent);
+  --color-on-brand: var(--color-accent-contrast);
+  --color-ok: var(--color-success);
+  --color-warn: var(--color-warning);
+  --color-bad: var(--color-danger);
+
+  --font-sans: 'Vazirmatn Variable', 'Inter Variable', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  --radius-card: 10px;
+  --radius-control: 6px;
+
+  /* Spring-ish easing, short durations: the app should feel immediate. */
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+
+:root {
+  --shadow-soft: 0 1px 2px rgb(var(--color-shadow-color) / 0.06),
+    0 4px 12px rgb(var(--color-shadow-color) / 0.08);
+  --shadow-raised: 0 1px 3px rgb(var(--color-shadow-color) / 0.08),
+    0 8px 28px rgb(var(--color-shadow-color) / 0.14);
+  --sidebar-width: 15rem;
+  --list-width: 22rem;
+}
+
+html {
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+}
+
+/*
+ * Theme changes fade; the first paint does not.
+ *
+ * Wrapped in :where() so this rule carries zero specificity. Written plainly
+ * it outranks every component's own `transition` declaration — the shorthand
+ * then resets transition-property, and animations that rely on transitionend
+ * (a sheet closing, for one) never finish.
+ */
+:where(html.theme-ready body),
+:where(html.theme-ready body *) {
+  transition:
+    background-color var(--duration-base) var(--ease-spring),
+    border-color var(--duration-base) var(--ease-spring),
+    color var(--duration-base) var(--ease-spring);
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+/* Thin overlay scrollbars, visible while scrolling rather than always. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-text-tertiary) 45%, transparent)
+    transparent;
+}
+
+*::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--color-text-tertiary) 35%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--color-text-tertiary) 60%, transparent);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The OS asks for more contrast: thicken every hairline. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border-subtle: color-mix(in oklab, var(--color-text-primary) 45%, transparent);
+  }
+}
+
+@utility vibrancy {
+  background-color: var(--color-bg-sidebar);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@utility card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid color-mix(in oklab, var(--color-border-subtle) 70%, transparent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/*
+ * Mixed-direction content is the norm here: a Persian title next to an
+ * English URL.
+ *
+ * `isolate` lets a Persian string read right-to-left inside its own box while
+ * the box still starts at the layout's start edge, so a Persian title in an
+ * English list lines up with everything around it instead of jumping to the
+ * far side.
+ */
+@utility bidi-auto {
+  unicode-bidi: isolate;
+  text-align: start;
+}
+
+/*
+ * For free-form multi-line text (notes), per-paragraph direction is better:
+ * a note with a Persian paragraph and an English one should render each the
+ * right way round.
+ */
+@utility bidi-plaintext {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/*
+ * Secrets are always left-to-right and monospaced, in every locale. A
+ * password rendered right-to-left, or with Persian digits, is a password the
+ * user will mistype.
+ */
+@utility secret-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'zero' 1;
+  text-align: start;
+}
+
+/*
+ * Tag swatches. Eight fixed hues, defined once here so no component ever
+ * writes a colour literal. They shift slightly between light and dark bases
+ * to keep the dot visible on either background.
+ */
+:root {
+  --tag-blue: #3b82f6;
+  --tag-purple: #8b5cf6;
+  --tag-pink: #ec4899;
+  --tag-red: #ef4444;
+  --tag-orange: #f97316;
+  --tag-yellow: #eab308;
+  --tag-green: #22c55e;
+  --tag-gray: #94a3b8;
+}
+
+:root[data-base='dark'] {
+  --tag-blue: #60a5fa;
+  --tag-purple: #a78bfa;
+  --tag-pink: #f472b6;
+  --tag-red: #f87171;
+  --tag-orange: #fb923c;
+  --tag-yellow: #facc15;
+  --tag-green: #4ade80;
+  --tag-gray: #cbd5e1;
+}

@@ -1,0 +1,22 @@
+{
+  "id": "solarized-dark",
+  "name": { "en": "Solarized Dark", "fa": "سولاریزد تیره" },
+  "base": "dark",
+  "tokens": {
+    "bg-app": "#002b36",
+    "bg-sidebar": "#002b36cc",
+    "bg-surface": "#073642",
+    "bg-elevated": "#0d4552",
+    "bg-hover": "#12505f",
+    "border-subtle": "#1b5c6b",
+    "text-primary": "#fdf6e3",
+    "text-secondary": "#d5cdb6",
+    "text-tertiary": "#9fb0b3",
+    "accent": "#4fb3d9",
+    "accent-contrast": "#002b36",
+    "success": "#9ec93a",
+    "warning": "#d9a300",
+    "danger": "#f47a70",
+    "shadow-color": "0 10 15"
+  }
+}

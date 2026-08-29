@@ -1,0 +1,25 @@
+{
+  "id": "solarized-light",
+  "name": {
+    "en": "Solarized Light",
+    "fa": "سولاریزد روشن"
+  },
+  "base": "light",
+  "tokens": {
+    "bg-app": "#eee8d5",
+    "bg-sidebar": "#e4ddc8cc",
+    "bg-surface": "#fdf6e3",
+    "bg-elevated": "#fdf6e3",
+    "bg-hover": "#e7e0cb",
+    "border-subtle": "#d5cdb6",
+    "text-primary": "#002b36",
+    "text-secondary": "#0a4a55",
+    "text-tertiary": "#4e6b73",
+    "accent": "#1a6699",
+    "accent-contrast": "#fdf6e3",
+    "success": "#4a7a12",
+    "warning": "#8a5f00",
+    "danger": "#b62f27",
+    "shadow-color": "20 40 45"
+  }
+}
