@@ -141,9 +141,37 @@
       </form>
 
       <div class="flex flex-wrap gap-2 border-t border-subtle pt-4">
-        <BaseButton size="sm" @click="ui.exportOpen = true">{{ $t('transfer.export') }}</BaseButton>
-        <BaseButton size="sm" @click="ui.importOpen = true">{{ $t('transfer.import') }}</BaseButton>
         <BaseButton size="sm" variant="ghost" @click="signOut">{{ $t('auth.signOut') }}</BaseButton>
+      </div>
+    </section>
+
+    <section class="card flex flex-col gap-4 p-5">
+      <h2 class="text-[15px] font-semibold text-primary">{{ $t('transfer.title') }}</h2>
+
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <button
+          type="button"
+          class="flex flex-1 items-start gap-3 rounded-[var(--radius-card)] border border-subtle p-3 text-start transition-colors duration-[var(--duration-fast)] hover:bg-hover"
+          @click="ui.importOpen = true"
+        >
+          <Upload :size="18" class="mt-0.5 shrink-0 text-brand" />
+          <span>
+            <span class="block text-sm font-medium text-primary">{{ $t('transfer.importTitle') }}</span>
+            <span class="block text-[13px] text-tertiary">{{ $t('transfer.importHint') }}</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="flex flex-1 items-start gap-3 rounded-[var(--radius-card)] border border-subtle p-3 text-start transition-colors duration-[var(--duration-fast)] hover:bg-hover"
+          @click="ui.exportOpen = true"
+        >
+          <Download :size="18" class="mt-0.5 shrink-0 text-brand" />
+          <span>
+            <span class="block text-sm font-medium text-primary">{{ $t('transfer.exportTitle') }}</span>
+            <span class="block text-[13px] text-tertiary">{{ $t('transfer.exportEncryptedHint') }}</span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -158,6 +186,8 @@
 </template>
 
 <script setup lang="ts">
+import { Download, Upload } from '@lucide/vue'
+
 import { errorMessageKey } from '~/lib/api'
 import { DecryptionError } from '~/lib/crypto/cipher'
 import { MINIMUM_MASTER_SCORE, scorePassword } from '~/lib/strength'

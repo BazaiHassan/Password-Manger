@@ -259,7 +259,9 @@
     "duplicatesInFile": "{count} duplicate rows in the file were merged",
     "alreadyInVault": "{count} already in your vault",
     "skipExisting": "Skip entries already in the vault",
-    "nothingToImport": "Nothing left to import from this file."
+    "nothingToImport": "Nothing left to import from this file.",
+    "title": "Import and export",
+    "importHint": "Bring passwords in from Chrome, Bitwarden, 1Password, LastPass or KeePass."
   },
   "settings": {
     "title": "Settings",

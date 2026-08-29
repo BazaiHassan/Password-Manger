@@ -259,7 +259,9 @@
     "duplicatesInFile": "{count} ردیف تکراری در فایل ادغام شد",
     "alreadyInVault": "{count} مورد از قبل در گاوصندوق هست",
     "skipExisting": "مواردی که از قبل در گاوصندوق هستند وارد نشوند",
-    "nothingToImport": "چیزی از این فایل برای ورود باقی نمانده."
+    "nothingToImport": "چیزی از این فایل برای ورود باقی نمانده.",
+    "title": "ورود و خروج داده",
+    "importHint": "آوردن رمزها از کروم، Bitwarden، 1Password، LastPass یا KeePass."
   },
   "settings": {
     "title": "تنظیمات",

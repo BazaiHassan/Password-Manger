@@ -40,6 +40,25 @@
         <button
           type="button"
           class="rounded-[var(--radius-control)] p-1.5 text-tertiary hover:bg-hover hover:text-primary"
+          :aria-label="$t('transfer.importTitle')"
+          @click="ui.importOpen = true"
+        >
+          <Upload :size="15" />
+        </button>
+        <button
+          type="button"
+          class="rounded-[var(--radius-control)] p-1.5 text-tertiary hover:bg-hover hover:text-primary"
+          :aria-label="$t('transfer.exportTitle')"
+          @click="ui.exportOpen = true"
+        >
+          <Download :size="15" />
+        </button>
+
+        <span class="mx-1 h-4 w-px bg-subtle" aria-hidden="true" />
+
+        <button
+          type="button"
+          class="rounded-[var(--radius-control)] p-1.5 text-tertiary hover:bg-hover hover:text-primary"
           :aria-label="$t('lock.lockNow')"
           @click="lock.lockNow()"
         >
@@ -102,7 +121,16 @@
 </template>
 
 <script setup lang="ts">
-import { Lock, PanelLeft, Plus, Settings, ShieldCheck, Wand } from '@lucide/vue'
+import {
+  Download,
+  Lock,
+  PanelLeft,
+  Plus,
+  Settings,
+  ShieldCheck,
+  Upload,
+  Wand
+} from '@lucide/vue'
 
 import { analyseVault, type HealthInput } from '~/lib/health'
 import { PRIMARY_IDENTIFIER_FIELD, PRIMARY_SECRET_FIELD, type ItemData, type ItemType } from '~/lib/item'
